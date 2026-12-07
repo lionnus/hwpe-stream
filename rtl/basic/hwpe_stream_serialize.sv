@@ -91,7 +91,7 @@ module hwpe_stream_serialize #(
 
       assign push_data [ii]   = push_i[ii].data;
       assign push_strb [ii]   = push_i[ii].strb;
-      assign push_valid[ii]   = push_i[ii].valid & stream_cnt_en;
+      assign push_valid[ii]   = push_i[ii].valid;
       assign push_i[ii].ready = push_ready[ii];
 
     end
@@ -131,7 +131,7 @@ module hwpe_stream_serialize #(
     else if(clear_i) begin
       stream_cnt_q <= '0;
     end
-    else begin
+    else if(stream_cnt_en & pop_o.valid & pop_o.ready) begin
       stream_cnt_q <= stream_cnt_d;
     end
   end
@@ -161,7 +161,7 @@ module hwpe_stream_serialize #(
     else if(clear_i) begin
       contig_cnt_q <= '0;
     end
-    else begin
+    else if(pop_o.valid & pop_o.ready) begin
       contig_cnt_q <= contig_cnt_d;
     end
   end
