@@ -54,4 +54,5 @@ verif_hwpe_stream:
     rtl/verif/hwpe_stream_traffic_gen.sv,
     rtl/verif/hwpe_stream_traffic_recv.sv,
     rtl/verif/tb_fifo.sv,
+    rtl/verif/tb_serialize.sv,
   ]
